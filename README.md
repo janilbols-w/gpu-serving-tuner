@@ -11,6 +11,8 @@
 - 设计 smoke、anchor、短测、边界复测和长稳态测试；
 - 诊断 TTFT、TPOT、吞吐、失败率和容量问题；
 - 设计单变量实验、并行探索臂和晋级门禁；
+- 定义受约束的自动调优 campaign，分离候选提议、执行裁判和独立复验；
+- 用条件化经验卡复用已验证结论，并保留失败边界；
 - 复核性能报告与原始数据是否一致；
 - 建立 run ledger、迭代记录、推荐入口和脱敏发布包。
 
@@ -21,8 +23,12 @@ gpu-serving-tuner/
 ├── SKILL.md
 ├── references/
 │   ├── capture-deploy.md
+│   ├── automated-tuning-loop.md
 │   ├── documentation-and-sanitization.md
 │   ├── engineering-workflow.md
+│   ├── experiment-contract.md
+│   ├── experience-protocol.md
+│   ├── judgment-experience.md
 │   ├── ledger-and-layout.md
 │   ├── metrics-and-trust.md
 │   ├── rapid-iteration.md
@@ -36,7 +42,9 @@ gpu-serving-tuner/
 │   └── extract-metrics.py
 ├── templates/
 │   ├── TAG
+│   ├── campaign.yaml
 │   ├── deploy-readme.md
+│   ├── experience-record.md
 │   ├── history.md
 │   └── iteration.md
 └── examples/table-schema.example.csv

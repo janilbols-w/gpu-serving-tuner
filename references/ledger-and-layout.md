@@ -12,6 +12,8 @@ project/
 ├── results/<tag>/<run-id>/
 ├── analysis/
 │   ├── iterations/
+│   ├── candidates/
+│   ├── experiences/
 │   └── tables/
 ├── plans/
 ├── report/
@@ -34,6 +36,20 @@ history 是只追加时间线。每行至少包含：时间、动作、config-id
 ## iteration 页
 
 每轮记录：假设、基线、唯一变量或 bundle、固定条件、测试层级、结果、有效性门禁、解释、决策和下一步。失败实验同样记录，因为它定义了边界。
+
+## 候选生命周期
+
+候选使用稳定 `candidate-id` 和规范化 identity（config digest + patch digest）。推荐状态：
+
+```text
+proposed → rendered → running → evaluated → promoted/rejected/inconclusive
+```
+
+记录提议来源、父候选、唯一变更、预算、run-id、`execution_status`、verdict、失败类别和证据链接。重试产生新 run-id，不覆盖旧记录；同一 identity 默认不重复执行。探索结果只能进入 `promoted` 候选集，最终 `recommended` 还需要独立复验。
+
+## 经验记录
+
+经验条目至少包含 Environment、Observation、Effect、Evidence 和 Limitations。只写回已经复验的条件化结论；失败和反例也保留。当前 anchor 与 profile 和经验冲突时，以当前测量为准，并把冲突作为新证据记录。
 
 ## 推荐入口
 

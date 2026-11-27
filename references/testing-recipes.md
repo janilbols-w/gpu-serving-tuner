@@ -49,6 +49,28 @@ preflight → flush or declared exception → warmup → load → analyze → va
 - 边界点：重复 seed 或运行顺序交错，降低系统漂移偏差。
 - 可疑异常：先完整保存失败现场，再决定是否重跑；不覆盖原 run-id。
 
+## Verdict 与执行状态
+
+先记录 `execution_status`（例如 `completed`、`timeout`、`harness-error`），再由有效性与验收门禁给出语义 verdict：
+
+- `PASS`：本次运行有效，全部门禁通过，并满足本阶段晋级标准；
+- `FAIL`：运行有效，候选明确违反预先声明的门禁；
+- `INCONCLUSIVE`：运行无法支持候选结论，例如基础设施故障、负载未跟上、遥测缺失、样本不足或 anchor 漂移。
+
+不要把非零退出码机械映射为 `FAIL`。先归因到候选、harness、基础设施或未知；只有候选原因且证据充分时才判 `FAIL`。
+
+## 晋级复验
+
+探索阶段的最佳观测只生成晋级候选。最终接受前：
+
+1. 启动新进程或清洁运行环境；
+2. 运行新鲜 baseline/anchor；
+3. 用相同负载、窗口和门禁运行候选；
+4. 必要时交错顺序并重复；
+5. 只有相对收益超过当前噪声、且所有门禁通过才晋级。
+
+若复验未通过，默认保持 baseline，不用探索阶段的旧结果替代。
+
 ## 结果目录
 
 每次运行写入 `results/<tag>/<run-id>/`，至少包含 metadata、实际命令、stdout/stderr、原始结果、分析结果和状态。run-id 应唯一且不可变。

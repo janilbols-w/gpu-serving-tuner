@@ -1,6 +1,6 @@
 ---
 name: gpu-serving-tuner
-description: 面向 GPU/LLM 推理服务的可复现部署整理、基准测试、瓶颈诊断和调优复盘。适用于 SGLang、vLLM、Dynamo、TensorRT-LLM 等服务；当用户要盘点启动参数、整理 recipe、设计压测、比较方案、定位 TTFT/TPOT/吞吐问题、复核报告或沉淀调优台账时使用。
+description: 面向 GPU/LLM 推理服务的可复现部署整理、基准测试、瓶颈诊断、受约束自动调优和复盘。适用于 SGLang、vLLM、Dynamo、TensorRT-LLM 等服务；当用户要盘点启动参数、整理 recipe、设计压测、比较方案、定位 TTFT/TPOT/吞吐问题、复核报告或沉淀调优经验时使用。
 ---
 
 # GPU Serving Tuner
@@ -16,7 +16,7 @@ description: 面向 GPU/LLM 推理服务的可复现部署整理、基准测试�
 - **Capture**：只读采集实际运行态，生成部署快照。
 - **Curate**：把散落脚本整理成最小 recipe，保留必要补丁与构建说明。
 - **Benchmark**：固定负载与口径，建立基线或比较方案。
-- **Tune**：按单变量或分层叠加方式探索参数。
+- **Tune**：按单变量、分层叠加或受约束的自动闭环探索参数与补丁。
 - **Diagnose**：解释 TTFT、TPOT、吞吐、失败率或稳定性异常。
 - **Review**：复核报告、表格和结论是否能回溯到原始证据。
 
@@ -43,6 +43,8 @@ description: 面向 GPU/LLM 推理服务的可复现部署整理、基准测试�
 7. **做出决策**：只有通过正确性、SLO、keep-up 和稳定性门禁的点才进入性能比较。
 8. **归档证据**：保存实际命令、配置、原始结果、提取表、分析和决策；结论必须能回链。
 
+复杂、昂贵或需要多轮候选搜索的任务，先冻结机器可读的 campaign contract，再让提议器产生候选。提议器不能同时充当裁判：执行、指标提取、正确性检查和 verdict 必须由确定性 harness 完成。契约字段与变更规则见 [references/experiment-contract.md](references/experiment-contract.md)，自动闭环见 [references/automated-tuning-loop.md](references/automated-tuning-loop.md)。
+
 ## 调优决策顺序
 
 按以下顺序判断，避免用更高吞吐掩盖不可用结果：
@@ -55,16 +57,28 @@ description: 面向 GPU/LLM 推理服务的可复现部署整理、基准测试�
 
 过载点、无效点和失败点是诊断证据，不是性能冠军。模拟接受长度、fake P/D 等工具只能隔离变量，不能直接代表生产结论。
 
+语义 verdict 只使用三态：
+
+- **PASS**：证据完整，所有门禁通过，且达到本轮晋级标准；
+- **FAIL**：在可信测量下明确违反正确性、SLO、容量、稳定性或收益要求；
+- **INCONCLUSIVE**：基础设施故障、测量链无效、样本不足或环境漂移，不能归罪于候选。
+
+进程退出码和 `execution_status` 只描述执行过程，不能直接替代 verdict。
+
 ## 快速迭代方法
 
 - 用短测筛掉明显差点并寻找 knee；用重复测试和长稳态确认边界。
+- 从经验先验、模型/规则建议和合法随机点等不同起点探索，避免单一路径过早收敛。
 - 水平变量用小规模 A/B/C；叠加优化时每次只增加一层。
 - 高成本全矩阵只给已通过门禁的候选；探索臂继续跑低成本测试时必须物理和逻辑隔离。
 - 任何跨天、跨机器或跨镜像比较，都先重新跑 anchor 点。
 - 为每轮设置时间盒和退出条件：保留、放弃或待定，不让实验无限扩张。
 - 记录缓存冷热、JIT 状态、邻近负载、功耗/频率策略和时钟，避免把环境漂移当收益。
+- 最终晋级必须在新进程或清洁环境中，与新鲜 anchor 成对复验；没有候选通过时保留基线。
 
 详见 [references/rapid-iteration.md](references/rapid-iteration.md) 与 [references/tuning-playbook.md](references/tuning-playbook.md)。
+
+历史经验只作为条件化先验，不作为事实。复用前匹配环境、观察和作用范围；只有经过复验的结论才能写回经验库。单次战役记录见 [references/experience-protocol.md](references/experience-protocol.md)；跨战役判断规则及其升降级纪律见 [references/judgment-experience.md](references/judgment-experience.md)。
 
 ## 启动脚本与 recipe
 
@@ -118,7 +132,9 @@ history.md              只追加的时间线
 - [ ] 基线可复现，最终命令来自实际 argv 或 launcher 的 render 输出。
 - [ ] 所有比较点的负载、统计窗口、硬件与指标定义一致或已归一化。
 - [ ] 正确性、keep-up、SLO 和稳定性门禁先于性能排名。
+- [ ] 执行状态与 PASS/FAIL/INCONCLUSIVE verdict 分离，基础设施故障未误判为候选失败。
 - [ ] 关键边界有重复或长稳态验证，结论包含不确定性。
+- [ ] 晋级候选已用新鲜 anchor 成对复验；未通过时保留基线。
 - [ ] 每个结论可回链到不可变 run-id；失败实验也有记录。
 - [ ] recipe 有 preflight、dry-run、精确清理和最小补丁说明。
 - [ ] 文档与样例通过敏感信息扫描，示例均明确为合成数据。

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0 - 2026-11-27
+
+- Added a machine-readable campaign contract for constrained automated tuning.
+- Separated candidate proposal, deterministic execution, semantic verdict and independent promotion.
+- Added PASS/FAIL/INCONCLUSIVE verdicts so infrastructure failures do not become candidate failures.
+- Added multi-start, multi-fidelity, paired baseline confirmation and explicit stop rules.
+- Added conditional experience records with verified write-back and negative-transfer guards.
+- Added a sanitized cross-campaign judgment registry with evidence, reopening and promotion rules.
+- Preserved failures, OOM boundaries and inconclusive runs as reusable evidence.
+
 ## 2.0.0 - 2026-11-19
 
 - Reframed the skill around Capture, Curate, Benchmark, Tune, Diagnose and Review modes.

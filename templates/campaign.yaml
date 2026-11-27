@@ -1,0 +1,57 @@
+schema_version: "1"
+campaign:
+  id: "<sanitized-campaign-id>"
+  revision: 1
+  objective:
+    metric: "<primary-metric>"
+    direction: "<maximize-or-minimize>"
+    unit: "<unit>"
+  frozen_identities:
+    runtime: "<runtime-digest-or-revision>"
+    deployment: "<topology-and-resource-id>"
+    config: "<baseline-config-id>"
+    workload: "<workload-id>"
+    acceptance: "<acceptance-policy-id>"
+  mutable_surface:
+    parameters:
+      - name: "<parameter-name>"
+        values: ["<legal-value-a>", "<legal-value-b>"]
+    bundles: []
+    patching:
+      allowed: false
+      allowed_paths: []
+  gates:
+    correctness: "<check-id>"
+    keep_up: "<policy>"
+    slo: "<policy>"
+    stability: "<policy>"
+  budget:
+    wall_time: "<duration>"
+    gpu_time: "<duration>"
+    max_candidates: "<integer>"
+    max_consecutive_no_progress: "<integer>"
+  fidelity_ladder:
+    - name: "smoke"
+      purpose: "validity only"
+    - name: "short"
+      purpose: "screening only"
+    - name: "confirm"
+      purpose: "paired promotion"
+  noise_calibration:
+    anchor_repeats: "<integer>"
+    method: "<range-interval-or-bootstrap>"
+  promotion:
+    fresh_process: true
+    paired_order: "A-B-B-A"
+    require_all_gates: true
+    fallback: "keep-baseline"
+  verdicts: ["PASS", "FAIL", "INCONCLUSIVE"]
+  stop_rules:
+    - "budget exhausted"
+    - "candidate identities repeat"
+    - "risk or authorization boundary reached"
+    - "user stops campaign"
+
+metadata:
+  data_class: "synthetic-template"
+  note: "Replace placeholders; do not add private hosts, paths, credentials, or unpublished results."

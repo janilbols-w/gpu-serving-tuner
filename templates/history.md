@@ -2,9 +2,9 @@
 
 Append only. Add a correction entry instead of rewriting an earlier record.
 
-| Time (UTC) | Action | Config/run | Status | Evidence | Decision/next step |
-|---|---|---|---|---|---|
-| `<timestamp>` | `<baseline/experiment/review>` | `<config-id or run-id>` | `<valid/invalid/failed>` | `<relative-link>` | `<keep/drop/pending>` |
+| Time (UTC) | Action | Config/run | Execution status | Verdict | Evidence | Decision/next step |
+|---|---|---|---|---|---|---|
+| `<timestamp>` | `<baseline/experiment/review>` | `<config-id or run-id>` | `<completed/timeout/...>` | `<PASS/FAIL/INCONCLUSIVE>` | `<relative-link>` | `<keep/drop/pending>` |
 
 ## Conventions
 

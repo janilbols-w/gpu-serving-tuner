@@ -4,6 +4,9 @@
 - Owner: `<role-or-redacted-id>`
 - Baseline config/run: `<config-id>` / `<run-id>`
 - Candidate config/run: `<config-id>` / `<run-id>`
+- Candidate identity: `<config-digest + patch-digest>`
+- Execution status: `<completed/timeout/harness-error/...>`
+- Verdict: `<PASS/FAIL/INCONCLUSIVE>`
 - Decision: `<keep/drop/pending>`
 
 ## Hypothesis
@@ -24,6 +27,7 @@ What bottleneck should this change affect, and why?
 - Keep-up: `<pass/fail>`
 - SLO: `<pass/fail>`
 - Exceptions: `<none or documented reason>`
+- Failure attribution: `<candidate/harness/infrastructure/unknown + evidence>`
 
 ## Evidence
 
