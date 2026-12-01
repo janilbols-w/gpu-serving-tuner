@@ -1,14 +1,12 @@
 # Changelog
 
-## 2.1.0 - 2026-11-27
+## 2.1.1 - 2026-11-30
 
-- Added a machine-readable campaign contract for constrained automated tuning.
-- Separated candidate proposal, deterministic execution, semantic verdict and independent promotion.
-- Added PASS/FAIL/INCONCLUSIVE verdicts so infrastructure failures do not become candidate failures.
-- Added multi-start, multi-fidelity, paired baseline confirmation and explicit stop rules.
-- Added conditional experience records with verified write-back and negative-transfer guards.
-- Added a sanitized cross-campaign judgment registry with evidence, reopening and promotion rules.
-- Preserved failures, OOM boundaries and inconclusive runs as reusable evidence.
+- Added portfolio balancing between structural exploration and incremental delivery, with stale-attribution re-checks (SKILL.md 4.5).
+- Added a frozen-feature x new-feature conflict matrix check before proposing new features (SKILL.md 5.5).
+- Added a resource-group reference for multi-group concurrency and shared-resource conflict classes.
+- Added an upstream-search protocol: scripted keyword matrix (mechanism x component x model), three-tier PR pricing, and mining revert / "add back after clean up" commits.
+- Added attribution black-hole guard, conclusion caliber signature, recovery and runtime-assertion protocol, ledger group tags, and steady-window emphasis in metric trust rules.
 
 ## 2.0.0 - 2026-11-19
 

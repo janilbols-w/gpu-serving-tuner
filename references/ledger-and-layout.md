@@ -16,6 +16,7 @@ project/
 │   ├── experiences/
 │   └── tables/
 ├── plans/
+├── groups/<group-tag>/nodes.md  多资源组并发时的节点映射（相对角色 → 节点）
 ├── report/
 ├── history.md
 └── MANIFEST.sha256
@@ -60,6 +61,7 @@ proposed → rendered → running → evaluated → promoted/rejected/inconclusi
 - 目录内使用相对链接；
 - 报告数字链接到 table 行和 run-id；
 - 交付时生成清单或校验和；
+- MANIFEST 记录生成时间；恢复/引用时同时核对 hash 与新鲜度——sha256 一致但内容陈旧的归档不是“已知正确”快照；
 - 原始大结果如不进入仓库，记录外部位置的脱敏标识和校验值；
 - 不保留孤立脚本、空实现目录或无法解释的二进制。
 
