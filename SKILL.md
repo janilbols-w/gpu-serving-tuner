@@ -20,6 +20,20 @@ description: 面向 GPU/LLM 推理服务的可复现部署整理、基准测试�
 - **Diagnose**：解释 TTFT、TPOT、吞吐、失败率或稳定性异常。
 - **Review**：复核报告、表格和结论是否能回溯到原始证据。
 
+模式之外另有**角色**维度（本次任务中 agent 承担的身份）：`researcher`（只读调研与溯源）、`tuner`（实验执行）、`diagnose`、`reviewer` 或组合；角色由用户指定，未指定时按任务性质推断并向用户确认一次。researcher 角色的完整协议见 [references/researcher-role.md](references/researcher-role.md)。
+
+## 默认交互：任务 Intake（必须先行）
+
+调用本 skill 后、执行任何检索或实验前，先与用户确认以下五项与当前角色；用户消息已覆盖的项不重复问；**缺失项标注 `unknown` 并说明它会限制什么结论**；一次问完，不挤牙膏：
+
+1. **测试背景**：业务场景、模型家族与规模、痛点来源。
+2. **测试目标**：目标指标（TTFT / TPOT / 吞吐 / 容量）与 SLO 或阈值。
+3. **测试环境**：硬件与拓扑、框架及 fork 版本、补丁集现状、部署形态。
+4. **测试规则**：统计口径（稳态窗 / 全程）、门禁、时间预算、可用资源与并发约束。
+5. **当前角色**：researcher / tuner / diagnose / reviewer 或组合。
+
+其中"已有证据"（台账、历史实验、已否决项）若用户未提供，主动询问是否存在，避免重复提案或推翻已关闭结论。Intake 结论随任务归档；后续轮次仅在上下文变化时重新确认。
+
 ## 开始前的证据门禁
 
 不要从目录名、README 或脚本默认值猜测当前配置。尽量确认以下五类身份；缺失项写成 `unknown`，并说明它会限制什么结论。
@@ -81,7 +95,7 @@ description: 面向 GPU/LLM 推理服务的可复现部署整理、基准测试�
 
 详见 [references/rapid-iteration.md](references/rapid-iteration.md) 与 [references/tuning-playbook.md](references/tuning-playbook.md)。
 
-上游移植候选的检索与分级协议见 [references/upstream-search.md](references/upstream-search.md)。
+上游移植候选的检索与分级协议见 [references/upstream-search.md](references/upstream-search.md)；researcher 角色的搜索范围、多轮关键词方法与热点反查见 [references/researcher-role.md](references/researcher-role.md)。
 
 历史经验只作为条件化先验，不作为事实。复用前匹配环境、观察和作用范围；只有经过复验的结论才能写回经验库。单次战役记录见 [references/experience-protocol.md](references/experience-protocol.md)；跨战役判断规则及其升降级纪律见 [references/judgment-experience.md](references/judgment-experience.md)。
 
@@ -133,6 +147,7 @@ history.md              只追加的时间线
 
 ## 完成标准
 
+- [ ] 任务 Intake（背景/目标/环境/规则/角色）已确认或标注 `unknown`，并随任务归档。
 - [ ] 五类身份已记录，未知项及影响已说明。
 - [ ] 基线可复现，最终命令来自实际 argv 或 launcher 的 render 输出。
 - [ ] 所有比较点的负载、统计窗口、硬件与指标定义一致或已归一化。

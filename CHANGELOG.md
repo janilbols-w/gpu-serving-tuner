@@ -1,12 +1,20 @@
 # Changelog
 
-## 2.1.1 - 2026-11-30
+## 2.2.0 - 2026-12-01
 
-- Added portfolio balancing between structural exploration and incremental delivery, with stale-attribution re-checks (SKILL.md 4.5).
-- Added a frozen-feature x new-feature conflict matrix check before proposing new features (SKILL.md 5.5).
-- Added a resource-group reference for multi-group concurrency and shared-resource conflict classes.
-- Added an upstream-search protocol: scripted keyword matrix (mechanism x component x model), three-tier PR pricing, and mining revert / "add back after clean up" commits.
-- Added attribution black-hole guard, conclusion caliber signature, recovery and runtime-assertion protocol, ledger group tags, and steady-window emphasis in metric trust rules.
+- Added a default task-intake interaction: background, goals, environment, rules and the current agent role are confirmed (or marked `unknown`) before any search or experiment; existing evidence is requested to avoid duplicate proposals.
+- Added the researcher role protocol (`references/researcher-role.md`): four-level ecosystem search map (target repo / sibling frameworks / academic / blogs), scripted multi-round keyword method with term back-fill, hotspot-to-keyword semantic decomposition with a black-hole attribution guard, SIDE-FIX exemption for supporting fixes, and deliverable contracts (candidate table + minimal-granularity provenance archive).
+- Linked the researcher protocol from the skill body and completion checklist.
+
+## 2.1.0 - 2026-11-27
+
+- Added a machine-readable campaign contract for constrained automated tuning.
+- Separated candidate proposal, deterministic execution, semantic verdict and independent promotion.
+- Added PASS/FAIL/INCONCLUSIVE verdicts so infrastructure failures do not become candidate failures.
+- Added multi-start, multi-fidelity, paired baseline confirmation and explicit stop rules.
+- Added conditional experience records with verified write-back and negative-transfer guards.
+- Added a sanitized cross-campaign judgment registry with evidence, reopening and promotion rules.
+- Preserved failures, OOM boundaries and inconclusive runs as reusable evidence.
 
 ## 2.0.0 - 2026-11-19
 
