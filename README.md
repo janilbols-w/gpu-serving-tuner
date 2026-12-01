@@ -12,6 +12,8 @@
 - 诊断 TTFT、TPOT、吞吐、失败率和容量问题；
 - 设计单变量实验、并行探索臂和晋级门禁；
 - 定义受约束的自动调优 campaign，分离候选提议、执行裁判和独立复验；
+- 调研公开上游、平行框架和论文实现，形成可溯源的候选方案；
+- 为并发实验定义相对资源组与共享资源冲突边界；
 - 用条件化经验卡复用已验证结论，并保留失败边界；
 - 复核性能报告与原始数据是否一致；
 - 建立 run ledger、迭代记录、推荐入口和脱敏发布包。
@@ -32,9 +34,12 @@ gpu-serving-tuner/
 │   ├── ledger-and-layout.md
 │   ├── metrics-and-trust.md
 │   ├── rapid-iteration.md
+│   ├── researcher-role.md
+│   ├── resource-groups.md
 │   ├── script-and-recipe-design.md
 │   ├── table-schema.md
 │   ├── testing-recipes.md
+│   ├── upstream-search.md
 │   └── tuning-playbook.md
 ├── scripts/
 │   ├── init.sh

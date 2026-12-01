@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.1 - 2026-12-01
+
+- Generalized campaign-derived percentages, distribution examples and API rate assumptions into environment-specific rules.
+- Replaced source-specific recipe labels with sanitized placeholders while retaining public project and mechanism references.
+- Clarified that upstream evidence must link public URLs and that private sources cannot be presented as public provenance.
+- Expanded release checks for credentials, private network addresses, user paths, email addresses and known internal labels.
+- Excluded local metadata and Python cache files from installation and release archives.
+- Aligned the release version and README reference index with the installed skill contents.
+
 ## 2.2.0 - 2026-12-01
 
 - Added a default task-intake interaction: background, goals, environment, rules and the current agent role are confirmed (or marked `unknown`) before any search or experiment; existing evidence is requested to avoid duplicate proposals.

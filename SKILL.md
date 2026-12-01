@@ -103,7 +103,7 @@ description: 面向 GPU/LLM 推理服务的可复现部署整理、基准测试�
 
 整理 recipe 时只保留复现启动所需内容：
 
-- 每个引擎或来源使用独立目录，如 `sglang/`、`vllm/`、`ali_sglang/`；不存在可用脚本时不要创建空目录。
+- 每个引擎或来源使用独立目录，如 `sglang/`、`vllm/`、`<source>_sglang/`；不存在可用脚本时不要创建空目录。
 - 提供推荐入口和变体索引；历史方案保留原名，避免静默改变调用路径。
 - 参数集中在 env/config；角色特有参数分别表达，不把 prefill/decode 强行合并。
 - 复杂 launcher 必须能做不修改系统的 `render`/`plan`/`dry-run`，输出最终 argv、env、挂载、端口和资源占用。

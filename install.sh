@@ -9,7 +9,7 @@ DEST="$PROJECT/.dsh/skills"
 mkdir -p "$DEST"
 if [ -d "$DEST/gpu-serving-tuner" ]; then chmod -R u+w "$DEST/gpu-serving-tuner" 2>/dev/null || true; rm -rf "$DEST/gpu-serving-tuner"; fi
 mkdir -p "$DEST/gpu-serving-tuner"
-tar -C "$SRC" --exclude='.git' -cf - . | tar -C "$DEST/gpu-serving-tuner" -xf -
+tar -C "$SRC" --exclude='.git' --exclude='.DS_Store' --exclude='__pycache__' --exclude='*.pyc' -cf - . | tar -C "$DEST/gpu-serving-tuner" -xf -
 echo "installed: $DEST/gpu-serving-tuner"
 echo "next: bash $DEST/gpu-serving-tuner/scripts/init.sh $PROJECT   # 首次初始化 meta"
 echo "then open a new session in $PROJECT to load the skill"
